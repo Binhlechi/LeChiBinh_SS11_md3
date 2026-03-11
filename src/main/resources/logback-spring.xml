@@ -1,0 +1,47 @@
+<configuration>
+
+    <!-- Thư mục log -->
+    <property name="LOG_PATH" value="logs"/>
+    <property name="LOG_FILE" value="patient_web_service"/>
+
+    <!-- Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File log -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${LOG_FILE}.log</file>
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} - %msg%n</pattern>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+
+            <!-- format file sau khi rotate -->
+            <fileNamePattern>
+                ${LOG_PATH}/${LOG_FILE}.%d{yyyy-MM-dd}.%i.log.gz
+            </fileNamePattern>
+
+            <!-- giữ log tối đa 7 ngày -->
+            <maxHistory>7</maxHistory>
+
+            <!-- rotate khi file đạt 2MB -->
+            <timeBasedFileNamingAndTriggeringPolicy
+                    class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>2MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+
+        </rollingPolicy>
+    </appender>
+
+    <!-- Root log -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
